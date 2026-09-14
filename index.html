@@ -15,7 +15,7 @@
   <meta property="og:image:alt" content="Иллюстрация жёлтого экскаватора на промышленной площадке">
   <link rel="canonical" href="https://dnpnik.github.io/sibtekhnika-rent/">
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="./assets/excavator.png" fetchpriority="high">
+  <link rel="preload" as="image" href="./assets/excavator-1122.webp" imagesrcset="./assets/excavator-640.webp 640w, ./assets/excavator-1122.webp 1122w" imagesizes="(max-width: 900px) 100vw, 48vw" fetchpriority="high">
   <link rel="stylesheet" href="./styles.css">
   <script type="module" src="./app.js"></script>
   <script type="application/ld+json">
@@ -42,9 +42,9 @@
   </svg>
 
   <header class="site-header" id="top">
-    <a class="wordmark" href="#top" aria-label="Сибтехника — на главную">СИБТЕХНИКА</a>
+    <a class="wordmark" href="#top" aria-label="Сибтехника — на главную"><span class="brand-mark" aria-hidden="true">С</span><span>СИБТЕХНИКА<small>АРЕНДА ТЕХНИКИ · ОМСК</small></span></a>
     <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
-      <a href="#equipment">Техника</a>
+      <a href="#equipment">Подбор техники</a>
       <a href="#how">Как арендовать</a>
       <a href="#company">О компании</a>
     </nav>
@@ -55,38 +55,42 @@
   <main id="main">
     <section class="hero" aria-labelledby="hero-heading">
       <div class="hero-copy">
-        <h1 id="hero-heading"><span>Техника</span><span>для ваших</span><span class="accent">больших задач.</span></h1>
-        <p>Аренда техники в Омске. Расскажите о работах — обсудим подходящее решение и условия.</p>
+        <div class="eyebrow hero-eyebrow">СИБТЕХНИКА <span aria-hidden="true">/</span> ОМСК</div>
+        <h1 id="hero-heading"><span>Большие задачи.</span><span class="accent">Нужная техника.</span></h1>
+        <p>Аренда техники под ваши работы.<br>Расскажите о задаче — обсудим подходящее решение и условия.</p>
         <div class="hero-actions">
           <a class="button button-yellow" href="#equipment">Подобрать технику<svg class="icon"><use href="#arrow-right"/></svg></a>
-          <a class="button button-outline" href="mailto:sib-tehnika@mail.ru?subject=Запрос%20на%20аренду%20техники">Написать нам</a>
+          <a class="hero-email" href="mailto:sib-tehnika@mail.ru?subject=Запрос%20на%20аренду%20техники">Написать на почту</a>
         </div>
+        <p class="hero-note">Техника, сроки и стоимость — по согласованию.</p>
       </div>
       <figure class="hero-media">
-        <img src="./assets/excavator.png" alt="Иллюстрация экскаватора на промышленной площадке; не фотография парка компании" width="1024" height="1280" fetchpriority="high">
-        <figcaption>Иллюстрация</figcaption>
+        <img src="./assets/excavator-1122.webp" srcset="./assets/excavator-640.webp 640w, ./assets/excavator-1122.webp 1122w" sizes="(max-width: 900px) 100vw, 48vw" alt="Иллюстрация экскаватора на промышленной площадке; не фотография парка компании" width="1122" height="1402" fetchpriority="high">
+        <figcaption><span>ТЕХНИКА ДЛЯ РАБОТЫ</span><span>Иллюстрация</span></figcaption>
       </figure>
     </section>
     <div class="offer-strip" aria-label="Аренда техники">
-      <span>Под вашу задачу</span><span>Условия по запросу</span><span>Омск</span>
+      <span><small>01 / ПОДБОР</small>Под вашу задачу</span><span><small>02 / АРЕНДА</small>Условия по запросу</span><span><small>03 / КОМПАНИЯ</small>Сибтехника, Омск</span>
     </div>
 
     <section class="request-section section-pad" id="equipment" aria-labelledby="equipment-heading">
       <div class="section-heading">
-        <h2 id="equipment-heading">С чего начнём?</h2>
+        <div><p class="eyebrow">ПОДБОР ТЕХНИКИ</p><h2 id="equipment-heading">Какая у вас задача?</h2></div>
         <p>Выберите задачу и расскажите, какая техника нужна. Наличие и стоимость уточним по запросу.</p>
       </div>
       <div class="request-grid">
-        <div class="task-list" role="group" aria-label="Выбор задачи">
-          <button class="task-option is-selected" type="button" data-task="earth" aria-pressed="true"><span class="task-number">01</span><span class="task-text"><strong>Земляные работы</strong><span>Разработка грунта, траншеи, планировка</span></span><svg class="icon"><use href="#arrow-up-right"/></svg></button>
-          <button class="task-option" type="button" data-task="lifting" aria-pressed="false"><span class="task-number">02</span><span class="task-text"><strong>Подъём и монтаж</strong><span>Грузы, конструкции, работа на высоте</span></span><svg class="icon"><use href="#arrow-up-right"/></svg></button>
-          <button class="task-option" type="button" data-task="transport" aria-pressed="false"><span class="task-number">03</span><span class="task-text"><strong>Перевозка и погрузка</strong><span>Материалы, грузы, перемещение по объекту</span></span><svg class="icon"><use href="#arrow-up-right"/></svg></button>
-          <button class="task-option" type="button" data-task="other" aria-pressed="false"><span class="task-number">04</span><span class="task-text"><strong>Другая задача</strong><span>Опишите работы — начнём с вашей задачи</span></span><svg class="icon"><use href="#arrow-up-right"/></svg></button>
-        </div>
+        <div class="task-column"><div class="task-list" role="group" aria-label="Выбор задачи">
+          <button class="task-option is-selected" type="button" disabled data-task="earth" aria-pressed="true"><span class="task-number">01</span><span class="task-text"><strong>Земляные работы</strong><span>Разработка грунта, траншеи, планировка</span></span><svg class="icon"><use href="#arrow-up-right"/></svg></button>
+          <button class="task-option" type="button" disabled data-task="lifting" aria-pressed="false"><span class="task-number">02</span><span class="task-text"><strong>Подъём и монтаж</strong><span>Грузы, конструкции, работа на высоте</span></span><svg class="icon"><use href="#arrow-up-right"/></svg></button>
+          <button class="task-option" type="button" disabled data-task="transport" aria-pressed="false"><span class="task-number">03</span><span class="task-text"><strong>Перевозка и погрузка</strong><span>Материалы, грузы, перемещение по объекту</span></span><svg class="icon"><use href="#arrow-up-right"/></svg></button>
+          <button class="task-option" type="button" disabled data-task="other" aria-pressed="false"><span class="task-number">04</span><span class="task-text"><strong>Другая задача</strong><span>Опишите работы — начнём с вашей задачи</span></span><svg class="icon"><use href="#arrow-up-right"/></svg></button>
+        </div><p class="selection-status" id="selection-status" role="status">Выбрано: Земляные работы</p><a class="selection-next" href="#request">Перейти к запросу<svg class="icon"><use href="#arrow-right"/></svg><span class="sr-only"> — к форме выбранной задачи</span></a><p class="inventory-note">Это направления вашего запроса, а не перечень техники в наличии. Состав и доступность техники уточняются отдельно.</p></div>
         <div class="request-panel" id="request">
-          <h3>Расскажите о работах</h3>
-          <p class="form-intro">Соберём текст запроса для отправки по электронной почте.</p>
+          <div class="panel-label"><span>ВАШ ЗАПРОС</span><span aria-hidden="true">↗</span></div>
+          <h3>От задачи — к решению</h3>
+          <p class="form-intro">Подготовьте текст письма. Отправить его можно из своей почты или скопировать.</p>
           <form id="rental-form">
+            <fieldset id="request-fields" disabled>
             <label for="task">Задача</label>
             <select id="task" name="task">
               <option value="earth">Земляные работы</option>
@@ -96,7 +100,9 @@
             </select>
             <label for="description">Что нужно сделать?</label>
             <textarea id="description" name="description" placeholder="Техника, объём работ, особенности объекта" required maxlength="900" rows="3" aria-describedby="description-hint"></textarea>
-            <span id="description-hint" class="sr-only">Обязательное поле, не более 900 символов.</span>
+            <div class="field-hint"><span id="description-hint">Обязательное поле<span class="sr-only">, не более 900 символов</span></span><span id="description-count" aria-hidden="true">0 / 900</span></div>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+            <p class="optional-note">Остальные сведения — по возможности.</p>
             <div class="field-pair">
               <div><label for="location">Где нужны работы?</label><input id="location" name="location" type="text" placeholder="Город или адрес объекта" maxlength="160"></div>
               <div><label for="period">Когда нужна техника?</label><input id="period" name="period" type="text" placeholder="Дата или период" maxlength="100"></div>
@@ -104,6 +110,7 @@
             <label for="duration">Срок аренды</label>
             <input id="duration" name="duration" type="text" placeholder="Например, одна смена" maxlength="100">
             <button class="button button-dark submit-button" type="submit">Подготовить запрос<svg class="icon"><use href="#arrow-right"/></svg></button>
+            </fieldset>
           </form>
           <p class="form-note">Запрос отправляете вы — через свою почту.</p>
           <p class="direct-email">Или напишите напрямую: <a href="mailto:sib-tehnika@mail.ru">sib-tehnika@mail.ru</a></p>
@@ -113,6 +120,7 @@
     </section>
 
     <section class="how-section section-pad" id="how" aria-labelledby="how-heading">
+      <p class="eyebrow">КАК АРЕНДОВАТЬ</p>
       <h2 id="how-heading">От задачи — к аренде</h2>
       <ol class="steps">
         <li><span class="step-number" aria-hidden="true">01</span><h3>Расскажите о работах</h3><p>Укажите задачу, место и сроки.</p></li>

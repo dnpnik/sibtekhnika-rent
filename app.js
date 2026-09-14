@@ -2,6 +2,7 @@ import { buildRequest, TASK_LABELS } from './request.mjs';
 
 const menuButton = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.main-nav');
+document.documentElement.classList.add('js');
 menuButton.hidden = false;
 function closeMenu(restoreFocus = false) {
   nav.classList.remove('is-open');
@@ -24,7 +25,7 @@ document.addEventListener('keydown', (event) => {
 document.addEventListener('click', (event) => {
   if (!event.target.closest('.site-header')) closeMenu();
 });
-const mobileQuery = window.matchMedia('(max-width:760px)');
+const mobileQuery = window.matchMedia('(max-width:900px)');
 mobileQuery.addEventListener('change', () => closeMenu());
 
 const taskSelect = document.querySelector('#task');
@@ -32,6 +33,7 @@ const taskButtons = [...document.querySelectorAll('[data-task]')];
 function selectTask(task) {
   if (!Object.hasOwn(TASK_LABELS, task)) return;
   taskSelect.value = task;
+  document.querySelector('#selection-status').textContent = `Выбрано: ${TASK_LABELS[task]}`;
   for (const button of taskButtons) {
     const selected = button.dataset.task === task;
     button.classList.toggle('is-selected', selected);
@@ -40,6 +42,7 @@ function selectTask(task) {
 }
 for (const button of taskButtons) {
   button.addEventListener('click', () => selectTask(button.dataset.task));
+  button.disabled = false;
 }
 taskSelect.addEventListener('change', () => selectTask(taskSelect.value));
 
@@ -51,13 +54,23 @@ const status = document.querySelector('#copy-status');
 let currentRequest;
 let restoreFocus;
 
-description.addEventListener('input', () => description.setCustomValidity(''));
+const errorMessage = document.querySelector('#form-error');
+description.addEventListener('input', () => {
+  description.setCustomValidity('');
+  description.removeAttribute('aria-invalid');
+  errorMessage.hidden = true;
+  document.querySelector('#description-count').textContent = `${description.value.length} / 900`;
+});
 form.addEventListener('submit', (event) => {
   event.preventDefault();
   try {
     currentRequest = buildRequest(Object.fromEntries(new FormData(form)));
-  } catch (error) {
-    description.setCustomValidity(error.message);
+  } catch {
+    const message = 'Опишите, что нужно сделать.';
+    description.setCustomValidity(message);
+    description.setAttribute('aria-invalid', 'true');
+    errorMessage.textContent = message;
+    errorMessage.hidden = false;
     description.reportValidity();
     return;
   }
@@ -95,3 +108,6 @@ document.querySelector('#copy-request').addEventListener('click', async () => {
     status.textContent = 'Текст выделен. Нажмите Ctrl+C или выберите «Копировать».';
   }
 });
+
+// The form stays disabled until the submit handler is attached.
+document.querySelector('#request-fields').disabled = false;

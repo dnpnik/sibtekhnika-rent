@@ -1,5 +1,7 @@
 .qa/
 node_modules/
+dist/
+.sites-runtime/
 .DS_Store
 Thumbs.db
 *.log

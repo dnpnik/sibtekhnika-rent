@@ -34,3 +34,11 @@ test('Unexpected category input cannot leak into subject and length is bounded',
   assert.ok(!result.body.includes('Я'.repeat(901)));
   assert.ok(!result.body.includes('\r'));
 });
+
+test('Emoji at the length boundary and lone surrogates cannot break email encoding', () => {
+  for (const description of ['a'.repeat(899) + '🚜', '🚜'.repeat(450), 'Работы \ud800 на участке \udc00']) {
+    const result = buildRequest({ description });
+    assert.equal(new URL(result.mailto).searchParams.get('body'), result.body);
+    assert.ok(!result.body.includes('\ufffd'));
+  }
+});

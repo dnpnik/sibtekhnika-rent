@@ -7,7 +7,9 @@ export const TASK_LABELS = Object.freeze({
 });
 
 function clean(value, limit) {
-  return String(value ?? '').replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim().slice(0, limit);
+  const text = String(value ?? '').replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim();
+  // Keep the HTML maxlength (UTF-16) limit without leaving a broken surrogate.
+  return text.slice(0, limit).replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/g, '');
 }
 
 export function buildRequest(fields) {

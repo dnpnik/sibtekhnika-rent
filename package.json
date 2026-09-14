@@ -1,11 +1,12 @@
 {
   "name": "sibtekhnika-rent",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "description": "Сибтехника — аренда техники в Омске",
   "scripts": {
     "dev": "node scripts/serve.mjs",
+    "build": "node scripts/build.mjs",
     "test": "node --test tests/request.test.mjs",
     "check": "node --check app.js && node --check request.mjs"
   },

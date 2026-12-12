@@ -6,6 +6,25 @@ export const TASK_LABELS = Object.freeze({
   other: 'Другая задача',
 });
 
+export const TASK_HINTS = Object.freeze({
+  earth: {
+    tip: 'Для земляных работ укажите размеры траншеи или котлована и тип грунта.',
+    example: 'Например, выкопать траншею длиной 20 м и глубиной 1,5 м.',
+  },
+  lifting: {
+    tip: 'Для подъёма и монтажа укажите массу груза, высоту подъёма и расстояние до места установки.',
+    example: 'Например, поднять балку массой 2 т на высоту 6 м.',
+  },
+  transport: {
+    tip: 'Для перевозки укажите вид и объём груза, откуда и куда его доставить. Уточните, нужна ли погрузка.',
+    example: 'Например, погрузить и перевезти 8 м³ песка со склада на стройплощадку.',
+  },
+  other: {
+    tip: 'Опишите задачу и условия на объекте. Если знаете, какая техника нужна, укажите её в запросе.',
+    example: 'Например, расчистить площадку площадью 600 м². Ширина въезда 3 м.',
+  },
+});
+
 function clean(value, limit) {
   const text = String(value ?? '').replace(/\r\n?/g, '\n').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g, '').trim();
   // Keep the HTML maxlength (UTF-16) limit without leaving a broken surrogate.
@@ -22,15 +41,15 @@ export function buildRequest(fields) {
   const subject = `Запрос на аренду техники — ${task}`;
   const lines = [
     'Здравствуйте!', '',
-    'Прошу уточнить возможность аренды техники и условия.', '',
+    'Прошу подобрать технику для аренды.',
     `Задача: ${task}`,
     `Описание работ: ${description}`,
-    `Место работ: ${location || 'уточним при согласовании'}`,
-    `Дата или период: ${period || 'уточним при согласовании'}`,
-    `Срок аренды: ${duration || 'уточним при согласовании'}`, '',
-    'Пожалуйста, сообщите о подходящей технике, её наличии, стоимости и порядке аренды.',
   ];
+  if (location) lines.push(`Место работ: ${location}`);
+  if (period) lines.push(`Начало работ: ${period}`);
+  if (duration) lines.push(`Срок аренды: ${duration}`);
+  lines.push('', 'Подскажите, какая техника доступна и сколько будет стоить аренда.');
   const body = lines.join('\n');
   const mailto = `mailto:${COMPANY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-  return { subject, body, mailto, recipient: COMPANY_EMAIL };
+  return { subject, body, mailto, recipient: COMPANY_EMAIL, isLong: mailto.length > 2000 };
 }

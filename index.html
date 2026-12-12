@@ -3,21 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#202521">
-  <title>Сибтехника — аренда техники в Омске</title>
-  <meta name="description" content="Аренда техники в Омске — ООО «СИБТЕХНИКА». Расскажите о задаче, месте и сроках работ, чтобы обсудить подходящую технику и условия аренды.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Аренда техники в Омске — Сибтехника</title>
+  <meta name="description" content="Аренда техники в Омске. Опишите работы, место и сроки, чтобы запросить у ООО «СИБТЕХНИКА» стоимость и наличие подходящей техники.">
+  <link rel="canonical" href="https://dnpnik.github.io/sibtekhnika-rent/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="Сибтехника — техника для ваших больших задач">
-  <meta property="og:description" content="Аренда техники в Омске. Подбор под задачу, условия по запросу.">
+  <meta property="og:site_name" content="Сибтехника">
+  <meta property="og:title" content="Аренда техники в Омске — Сибтехника">
+  <meta property="og:description" content="Подбор техники по виду работ. Запросите стоимость и наличие на нужные даты.">
   <meta property="og:url" content="https://dnpnik.github.io/sibtekhnika-rent/">
-  <meta property="og:image" content="https://dnpnik.github.io/sibtekhnika-rent/assets/excavator.png">
-  <meta property="og:image:alt" content="Иллюстрация жёлтого экскаватора на промышленной площадке">
-  <link rel="canonical" href="https://dnpnik.github.io/sibtekhnika-rent/">
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="./assets/excavator-1122.webp" imagesrcset="./assets/excavator-640.webp 640w, ./assets/excavator-1122.webp 1122w" imagesizes="(max-width: 900px) 100vw, 48vw" fetchpriority="high">
-  <link rel="stylesheet" href="./styles.css">
-  <script type="module" src="./app.js"></script>
+  <meta property="og:image" content="https://dnpnik.github.io/sibtekhnika-rent/assets/share.jpg">
+  <meta property="og:image:alt" content="Жёлтый экскаватор в карьере. Иллюстрация">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <link rel="icon" href="./favicon.svg?v=3" type="image/svg+xml">
+  <link rel="preload" href="./assets/files/golos-text-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/files/golos-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css?v=20261212-3">
+  <script type="module" src="./app.js?v=20261212-3"></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -32,138 +36,170 @@
   }
   </script>
 </head>
-<body>
-  <a class="skip-link" href="#main">Перейти к содержанию</a>
-  <svg class="icon-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
-    <symbol id="arrow-up-right" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol>
-    <symbol id="arrow-up" viewBox="0 0 24 24"><path d="M12 20V4M5 11l7-7 7 7"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<body id="top">
+  <a class="skip" href="#main">Перейти к содержанию</a>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mail-icon" viewBox="0 0 24 24">
+      <rect x="2" y="4.5" width="20" height="15" rx="2"/>
+      <path d="m3 6 8 6.2a1.6 1.6 0 0 0 2 0L21 6"/>
+    </symbol>
+    <symbol id="copy-icon" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M5 16a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2"/>
+    </symbol>
+    <symbol id="close-icon" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
   </svg>
-
-  <header class="site-header" id="top">
-    <a class="wordmark" href="#top" aria-label="Сибтехника — на главную"><span class="brand-mark" aria-hidden="true">С</span><span>СИБТЕХНИКА<small>АРЕНДА ТЕХНИКИ · ОМСК</small></span></a>
-    <nav class="main-nav" id="main-nav" aria-label="Основная навигация">
-      <a href="#equipment">Подбор техники</a>
-      <a href="#how">Как арендовать</a>
-      <a href="#company">О компании</a>
-    </nav>
-    <a class="button button-yellow header-cta" href="#request">Обсудить аренду</a>
-    <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="main-nav" hidden><span></span><span></span></button>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="Сибтехника — на главную">
+        <img src="./favicon.svg?v=3" width="50" height="50" alt="">СИБТЕХНИКА
+      </a>
+      <button id="menu-toggle" type="button" aria-expanded="false" aria-label="Открыть меню" aria-controls="main-nav" hidden>
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="main-nav" aria-label="Основная навигация">
+        <a href="#equipment">Подбор техники</a>
+        <a href="#how">Как арендовать</a>
+        <a href="#company">О компании</a>
+      </nav>
+      <a class="header-email" href="mailto:sib-tehnika@mail.ru?subject=Запрос%20на%20аренду%20техники" aria-label="Написать на sib-tehnika@mail.ru">
+        <svg class="icon" aria-hidden="true"><use href="#mail-icon"/></svg>
+        <span>sib-tehnika@mail.ru</span>
+      </a>
+    </div>
   </header>
-
   <main id="main">
-    <section class="hero" aria-labelledby="hero-heading">
-      <div class="hero-copy">
-        <div class="eyebrow hero-eyebrow">СИБТЕХНИКА <span aria-hidden="true">/</span> ОМСК</div>
-        <h1 id="hero-heading"><span>Большие задачи.</span><span class="accent">Нужная техника.</span></h1>
-        <p>Аренда техники под ваши работы.<br>Расскажите о задаче — обсудим подходящее решение и условия.</p>
-        <div class="hero-actions">
-          <a class="button button-yellow" href="#equipment">Подобрать технику<svg class="icon"><use href="#arrow-right"/></svg></a>
-          <a class="hero-email" href="mailto:sib-tehnika@mail.ru?subject=Запрос%20на%20аренду%20техники">Написать на почту</a>
+    <section class="hero" aria-labelledby="headline">
+      <div class="wrap intro">
+        <h1 id="headline">Аренда техники<br>в Омске<span aria-hidden="true"></span></h1>
+        <p>Опишите работы, место и сроки.<br>Подберём технику и обсудим стоимость аренды.</p>
+        <div class="actions">
+          <a class="button primary" href="#equipment">Подобрать технику</a>
+          <a class="button secondary" href="#how">Как арендовать</a>
         </div>
-        <p class="hero-note">Техника, сроки и стоимость — по согласованию.</p>
       </div>
-      <figure class="hero-media">
-        <img src="./assets/excavator-1122.webp" srcset="./assets/excavator-640.webp 640w, ./assets/excavator-1122.webp 1122w" sizes="(max-width: 900px) 100vw, 48vw" alt="Иллюстрация экскаватора на промышленной площадке; не фотография парка компании" width="1122" height="1402" fetchpriority="high">
-        <figcaption><span>ТЕХНИКА ДЛЯ РАБОТЫ</span><span>Иллюстрация</span></figcaption>
+      <figure>
+        <picture>
+          <source media="(max-width: 760px)" srcset="./assets/quarry-mobile.webp" width="960" height="726">
+          <img src="./assets/quarry.webp" srcset="./assets/quarry.webp 1360w, ./assets/quarry-wide.webp 1941w" sizes="100vw"
+               width="1941" height="810" alt="Жёлтый гусеничный экскаватор на гравийной площадке" fetchpriority="high">
+        </picture>
+        <figcaption>Иллюстрация</figcaption>
       </figure>
     </section>
-    <div class="offer-strip" aria-label="Аренда техники">
-      <span><small>01 / ПОДБОР</small>Под вашу задачу</span><span><small>02 / АРЕНДА</small>Условия по запросу</span><span><small>03 / КОМПАНИЯ</small>Сибтехника, Омск</span>
-    </div>
-
-    <section class="request-section section-pad" id="equipment" aria-labelledby="equipment-heading">
-      <div class="section-heading">
-        <div><p class="eyebrow">ПОДБОР ТЕХНИКИ</p><h2 id="equipment-heading">Какая у вас задача?</h2></div>
-        <p>Выберите задачу и расскажите, какая техника нужна. Наличие и стоимость уточним по запросу.</p>
-      </div>
-      <div class="request-grid">
-        <div class="task-column"><div class="task-list" role="group" aria-label="Выбор задачи">
-          <button class="task-option is-selected" type="button" disabled data-task="earth" aria-pressed="true"><span class="task-number">01</span><span class="task-text"><strong>Земляные работы</strong><span>Разработка грунта, траншеи, планировка</span></span><svg class="icon"><use href="#arrow-up-right"/></svg></button>
-          <button class="task-option" type="button" disabled data-task="lifting" aria-pressed="false"><span class="task-number">02</span><span class="task-text"><strong>Подъём и монтаж</strong><span>Грузы, конструкции, работа на высоте</span></span><svg class="icon"><use href="#arrow-up-right"/></svg></button>
-          <button class="task-option" type="button" disabled data-task="transport" aria-pressed="false"><span class="task-number">03</span><span class="task-text"><strong>Перевозка и погрузка</strong><span>Материалы, грузы, перемещение по объекту</span></span><svg class="icon"><use href="#arrow-up-right"/></svg></button>
-          <button class="task-option" type="button" disabled data-task="other" aria-pressed="false"><span class="task-number">04</span><span class="task-text"><strong>Другая задача</strong><span>Опишите работы — начнём с вашей задачи</span></span><svg class="icon"><use href="#arrow-up-right"/></svg></button>
-        </div><p class="selection-status" id="selection-status" role="status">Выбрано: Земляные работы</p><a class="selection-next" href="#request">Перейти к запросу<svg class="icon"><use href="#arrow-right"/></svg><span class="sr-only"> — к форме выбранной задачи</span></a><p class="inventory-note">Это направления вашего запроса, а не перечень техники в наличии. Состав и доступность техники уточняются отдельно.</p></div>
-        <div class="request-panel" id="request">
-          <div class="panel-label"><span>ВАШ ЗАПРОС</span><span aria-hidden="true">↗</span></div>
-          <h3>От задачи — к решению</h3>
-          <p class="form-intro">Подготовьте текст письма. Отправить его можно из своей почты или скопировать.</p>
-          <form id="rental-form">
-            <fieldset id="request-fields" disabled>
-            <label for="task">Задача</label>
-            <select id="task" name="task">
-              <option value="earth">Земляные работы</option>
-              <option value="lifting">Подъём и монтаж</option>
-              <option value="transport">Перевозка и погрузка</option>
-              <option value="other">Другая задача</option>
-            </select>
-            <label for="description">Что нужно сделать?</label>
-            <textarea id="description" name="description" placeholder="Техника, объём работ, особенности объекта" required maxlength="900" rows="3" aria-describedby="description-hint"></textarea>
-            <div class="field-hint"><span id="description-hint">Обязательное поле<span class="sr-only">, не более 900 символов</span></span><span id="description-count" aria-hidden="true">0 / 900</span></div>
-            <p class="form-error" id="form-error" role="alert" hidden></p>
-            <p class="optional-note">Остальные сведения — по возможности.</p>
-            <div class="field-pair">
-              <div><label for="location">Где нужны работы?</label><input id="location" name="location" type="text" placeholder="Город или адрес объекта" maxlength="160"></div>
-              <div><label for="period">Когда нужна техника?</label><input id="period" name="period" type="text" placeholder="Дата или период" maxlength="100"></div>
+    <section id="equipment" class="wrap rental" aria-labelledby="work-heading">
+      <h2 id="work-heading">Какие работы планируете?</h2>
+      <p class="fallback">Опишите работы в письме на <a href="mailto:sib-tehnika@mail.ru">sib-tehnika@mail.ru</a>. Если знаете, укажите место, дату начала и срок аренды.</p>
+      <form id="rental-form" hidden>
+        <fieldset aria-labelledby="work-heading" class="options">
+          <label>
+            <input type="radio" name="task" value="earth" checked>
+            <span class="choice"><span class="art earth" aria-hidden="true"></span>Земляные работы</span>
+          </label>
+          <label>
+            <input type="radio" name="task" value="lifting">
+            <span class="choice"><span class="art lifting" aria-hidden="true"></span>Подъём и монтаж</span>
+          </label>
+          <label>
+            <input type="radio" name="task" value="transport">
+            <span class="choice"><span class="art transport" aria-hidden="true"></span>Перевозка и погрузка</span>
+          </label>
+          <label>
+            <input type="radio" name="task" value="other">
+            <span class="choice"><span class="art other" aria-hidden="true"></span>Другая задача</span>
+          </label>
+        </fieldset>
+        <div class="request" id="request">
+          <div class="guide">
+            <h3>Запрос на аренду</h3>
+            <p id="task-tip" aria-live="polite"></p>
+            <p>Наличие и стоимость уточним по почте.</p>
+          </div>
+          <div class="fields">
+            <div class="description">
+              <div class="label-row">
+                <label for="description">Что нужно сделать? <span class="star" aria-hidden="true">*</span></label>
+                <span id="counter" aria-hidden="true">0 / 900</span>
+              </div>
+              <textarea name="description" id="description" maxlength="900" required rows="3" aria-describedby="task-tip required-note error"></textarea>
+              <p id="error" role="alert" hidden></p>
             </div>
-            <label for="duration">Срок аренды</label>
-            <input id="duration" name="duration" type="text" placeholder="Например, одна смена" maxlength="100">
-            <button class="button button-dark submit-button" type="submit">Подготовить запрос<svg class="icon"><use href="#arrow-right"/></svg></button>
-            </fieldset>
-          </form>
-          <p class="form-note">Запрос отправляете вы — через свою почту.</p>
-          <p class="direct-email">Или напишите напрямую: <a href="mailto:sib-tehnika@mail.ru">sib-tehnika@mail.ru</a></p>
-          <noscript><p>Для составления запроса включите JavaScript или напишите напрямую на указанную почту.</p></noscript>
+            <label class="location">Место работ
+              <input name="location" type="text" maxlength="160" placeholder="Город или адрес объекта">
+            </label>
+            <label>Начало работ
+              <input name="period" type="text" maxlength="100" placeholder="Дата или период">
+            </label>
+            <label>Срок аренды
+              <input name="duration" type="text" maxlength="100" placeholder="Например, две смены">
+            </label>
+            <p id="required-note">* Достаточно описать работы. Остальное можно уточнить позже.</p>
+            <div class="submit-row">
+              <button type="submit" class="button primary">Подготовить письмо</button>
+              <p>Проверьте текст и отправьте его из своей почты.</p>
+            </div>
+          </div>
         </div>
-      </div>
+      </form>
     </section>
-
-    <section class="how-section section-pad" id="how" aria-labelledby="how-heading">
-      <p class="eyebrow">КАК АРЕНДОВАТЬ</p>
-      <h2 id="how-heading">От задачи — к аренде</h2>
-      <ol class="steps">
-        <li><span class="step-number" aria-hidden="true">01</span><h3>Расскажите о работах</h3><p>Укажите задачу, место и сроки.</p></li>
-        <li><span class="step-number" aria-hidden="true">02</span><h3>Согласуйте условия</h3><p>Уточните технику, стоимость и порядок работы.</p></li>
-        <li><span class="step-number" aria-hidden="true">03</span><h3>Оформите аренду</h3><p>Зафиксируйте согласованные условия в договоре.</p></li>
-      </ol>
+    <section id="how" aria-labelledby="process">
+      <div class="wrap">
+        <h2 id="process">Как арендовать технику</h2>
+        <ol class="steps">
+          <li><span aria-hidden="true">1</span><h3>Опишите работы</h3><p>Укажите задачу, адрес объекта и сроки.</p></li>
+          <li><span aria-hidden="true">2</span><h3>Согласуйте условия</h3><p>Уточните наличие техники, стоимость и порядок подачи.</p></li>
+          <li><span aria-hidden="true">3</span><h3>Заключите договор</h3><p>Зафиксируйте условия аренды в договоре.</p></li>
+        </ol>
+      </div>
     </section>
   </main>
-
-  <footer class="site-footer section-pad" id="company">
-    <div class="footer-grid">
-      <div class="company-info">
-        <h2>СИБТЕХНИКА</h2>
-        <p class="footer-tagline">Техника в аренду.</p>
-        <p class="company-description">ООО «СИБТЕХНИКА», Омск.<br>Компания зарегистрирована 5 апреля 2016 года.</p>
-        <dl class="short-details"><div><dt>ИНН</dt><dd>5505052137</dd></div><div><dt>ОГРН</dt><dd>1165543063509</dd></div></dl>
-        <details class="company-details">
-          <summary>Реквизиты компании</summary>
-          <dl>
-            <div><dt>Полное наименование</dt><dd>Общество с ограниченной ответственностью «СИБТЕХНИКА»</dd></div>
-            <div><dt>ИНН / КПП</dt><dd>5505052137 / 550701001</dd></div>
-            <div><dt>ОГРН</dt><dd>1165543063509</dd></div>
-            <div><dt>Юридический адрес</dt><dd>644103, Омская область, г. Омск, ул. 12 Декабря, д. 112, кв. 210</dd></div>
-          </dl>
-          <a class="source-link" href="https://checko.ru/company/sibtekhnika-1165543063509" target="_blank" rel="noopener noreferrer">Карточка компании на «Чекко»<svg class="icon"><use href="#arrow-up-right"/></svg></a>
-        </details>
+  <footer id="company">
+    <div class="wrap">
+      <div class="company-grid">
+        <div>
+          <h2 class="brand"><img src="./favicon.svg?v=3" alt="" width="50" height="50">СИБТЕХНИКА</h2>
+          <p>ООО «СИБТЕХНИКА»<br>Омск. Дата регистрации — 5 апреля 2016 года.</p>
+          <details class="company-details">
+            <summary>Реквизиты компании<svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16"/><path d="M12 4v16"/></svg></summary>
+            <dl>
+              <div><dt>Полное наименование</dt><dd>Общество с ограниченной ответственностью «СИБТЕХНИКА»</dd></div>
+              <div><dt>ИНН / КПП</dt><dd>5505052137 / 550701001</dd></div>
+              <div><dt>ОГРН</dt><dd>1165543063509</dd></div>
+              <div><dt>Юридический адрес</dt><dd>644103, Омская область, г. Омск, ул. 12 Декабря, д. 112, кв. 210</dd></div>
+            </dl>
+            <a href="https://checko.ru/company/sibtekhnika-1165543063509" target="_blank" rel="noopener noreferrer">Карточка компании на «Чекко»</a>
+          </details>
+        </div>
+        <div class="contacts">
+          <h3>Связаться с нами</h3>
+          <div class="mail-line">
+            <a href="mailto:sib-tehnika@mail.ru?subject=Запрос%20на%20аренду%20техники" id="address">sib-tehnika@mail.ru</a>
+            <button type="button" class="icon-button" id="copy-address" aria-label="Скопировать адрес почты" title="Скопировать адрес почты" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#copy-icon"/></svg>
+            </button>
+          </div>
+          <p class="status" id="address-status" role="status"></p>
+        </div>
       </div>
-      <div class="contact-info">
-        <h3>Обсудим вашу задачу</h3>
-        <a class="contact-email" href="mailto:sib-tehnika@mail.ru?subject=Запрос%20на%20аренду%20техники"><span>sib-tehnika@mail.ru</span><svg class="icon"><use href="#arrow-up-right"/></svg></a>
-        <p>Напишите, какая техника нужна<br class="desktop-br"> и когда планируются работы.</p>
-      </div>
+      <div class="bottom"><span>© 2026 ООО «СИБТЕХНИКА»</span><a href="#top">Наверх</a></div>
     </div>
-    <div class="footer-bottom"><span>© 2026 ООО «СИБТЕХНИКА»</span><a href="#top">Наверх<svg class="icon"><use href="#arrow-up"/></svg></a></div>
   </footer>
 
-  <dialog id="request-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
-    <div class="dialog-heading"><h2 id="dialog-title">Ваш запрос готов</h2><button class="icon-button" type="button" id="close-dialog" aria-label="Закрыть запрос"><svg class="icon"><use href="#close"/></svg></button></div>
-    <p id="dialog-description">Проверьте текст и отправьте его на <a href="mailto:sib-tehnika@mail.ru">sib-tehnika@mail.ru</a>.</p>
-    <pre id="request-preview" tabindex="0" aria-label="Текст запроса"></pre>
-    <div class="dialog-actions"><a class="button button-yellow" id="send-email" href="mailto:sib-tehnika@mail.ru">Открыть в почте<svg class="icon"><use href="#arrow-up-right"/></svg></a><button class="button button-light" type="button" id="copy-request">Скопировать текст</button></div>
-    <p class="dialog-note">Если почта не открывается, скопируйте текст и вставьте его в письмо. Отправка выполняется в вашей почте.</p>
-    <p id="copy-status" class="status-message" role="status" aria-live="polite"></p>
+  <dialog id="request-dialog" aria-labelledby="review-title" aria-describedby="review-note">
+    <div class="review-heading">
+      <h2 id="review-title">Проверьте письмо</h2>
+      <button type="button" class="icon-button" id="close-dialog" aria-label="Закрыть" autofocus>
+        <svg class="icon" aria-hidden="true"><use href="#close-icon"/></svg>
+      </button>
+    </div>
+    <p id="review-note">Отправьте письмо из своей почты на <a id="letter-address" href="mailto:sib-tehnika@mail.ru">sib-tehnika@mail.ru</a>.</p>
+    <pre id="request-preview" aria-label="Текст письма" tabindex="0"></pre>
+    <p id="long-note" hidden>Длинное письмо может открыться не полностью. Скопируйте текст и вставьте его в письмо.</p>
+    <div class="actions">
+      <a class="button primary" href="mailto:sib-tehnika@mail.ru" id="send-email">Открыть в почте</a>
+      <button class="button secondary" type="button" id="copy-request">Скопировать текст</button>
+    </div>
+    <p id="copy-status" class="status" role="status"></p>
+    <button id="edit-request" class="edit" type="button">Изменить запрос</button>
   </dialog>
 </body>
 </html>

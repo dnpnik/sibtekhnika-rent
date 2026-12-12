@@ -1,113 +1,124 @@
-import { buildRequest, TASK_LABELS } from './request.mjs';
+import { buildRequest, COMPANY_EMAIL, TASK_HINTS } from './request.mjs?v=20261212';
 
-const menuButton = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.main-nav');
-document.documentElement.classList.add('js');
-menuButton.hidden = false;
-function closeMenu(restoreFocus = false) {
-  nav.classList.remove('is-open');
-  menuButton.setAttribute('aria-expanded', 'false');
-  menuButton.setAttribute('aria-label', 'Открыть меню');
-  if (restoreFocus) menuButton.focus();
+const byId = id => document.getElementById(id);
+const menu = byId('menu-toggle');
+const nav = byId('main-nav');
+const header = document.querySelector('.site-header');
+function setMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  nav.classList.toggle('open', open);
 }
-menuButton.addEventListener('click', () => {
-  const isOpen = menuButton.getAttribute('aria-expanded') !== 'true';
-  nav.classList.toggle('is-open', isOpen);
-  menuButton.setAttribute('aria-expanded', String(isOpen));
-  menuButton.setAttribute('aria-label', isOpen ? 'Закрыть меню' : 'Открыть меню');
+menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+nav.addEventListener('click', event => {
+  if (event.target.closest('a')) setMenu(false);
 });
-nav.addEventListener('click', (event) => {
-  if (event.target.closest('a')) closeMenu();
-});
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && nav.classList.contains('is-open')) closeMenu(true);
-});
-document.addEventListener('click', (event) => {
-  if (!event.target.closest('.site-header')) closeMenu();
-});
-const mobileQuery = window.matchMedia('(max-width:900px)');
-mobileQuery.addEventListener('change', () => closeMenu());
-
-const taskSelect = document.querySelector('#task');
-const taskButtons = [...document.querySelectorAll('[data-task]')];
-function selectTask(task) {
-  if (!Object.hasOwn(TASK_LABELS, task)) return;
-  taskSelect.value = task;
-  document.querySelector('#selection-status').textContent = `Выбрано: ${TASK_LABELS[task]}`;
-  for (const button of taskButtons) {
-    const selected = button.dataset.task === task;
-    button.classList.toggle('is-selected', selected);
-    button.setAttribute('aria-pressed', String(selected));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
   }
-}
-for (const button of taskButtons) {
-  button.addEventListener('click', () => selectTask(button.dataset.task));
-  button.disabled = false;
-}
-taskSelect.addEventListener('change', () => selectTask(taskSelect.value));
-
-const form = document.querySelector('#rental-form');
-const description = document.querySelector('#description');
-const dialog = document.querySelector('#request-dialog');
-const preview = document.querySelector('#request-preview');
-const status = document.querySelector('#copy-status');
-let currentRequest;
-let restoreFocus;
-
-const errorMessage = document.querySelector('#form-error');
-description.addEventListener('input', () => {
-  description.setCustomValidity('');
-  description.removeAttribute('aria-invalid');
-  errorMessage.hidden = true;
-  document.querySelector('#description-count').textContent = `${description.value.length} / 900`;
 });
-form.addEventListener('submit', (event) => {
+for (const type of ['click', 'focusin']) {
+  document.addEventListener(type, event => {
+    if (nav.classList.contains('open') && (!header.contains(event.target) || event.target.closest('.brand,.header-email'))) setMenu(false);
+  });
+}
+window.matchMedia('(max-width: 960px)').addEventListener('change', () => setMenu(false));
+menu.hidden = false;
+header.classList.add('interactive');
+
+const form = byId('rental-form');
+const description = byId('description');
+const error = byId('error');
+const dialog = byId('request-dialog');
+const preview = byId('request-preview');
+const copyStatus = byId('copy-status');
+const send = byId('send-email');
+const address = byId('address');
+const copyAddress = byId('copy-address');
+let edit = false;
+
+function syncTip() {
+  const hint = TASK_HINTS[form.elements.task.value] || TASK_HINTS.other;
+  byId('task-tip').textContent = hint.tip;
+  description.placeholder = hint.example;
+}
+
+function updateDescription() {
+  byId('counter').textContent = description.value.length + ' / ' + description.maxLength;
+  description.removeAttribute('aria-invalid');
+  error.hidden = true;
+}
+
+form.addEventListener('change', event => {
+  if (event.target.name === 'task') syncTip();
+});
+description.addEventListener('input', updateDescription);
+window.addEventListener('pageshow', () => {
+  syncTip();
+  updateDescription();
+});
+
+form.addEventListener('submit', event => {
   event.preventDefault();
+  let request;
   try {
-    currentRequest = buildRequest(Object.fromEntries(new FormData(form)));
+    request = buildRequest(Object.fromEntries(new FormData(form)));
   } catch {
-    const message = 'Опишите, что нужно сделать.';
-    description.setCustomValidity(message);
     description.setAttribute('aria-invalid', 'true');
-    errorMessage.textContent = message;
-    errorMessage.hidden = false;
-    description.reportValidity();
+    error.textContent = 'Опишите, что нужно сделать.';
+    error.hidden = false;
+    description.focus();
     return;
   }
-  preview.textContent = currentRequest.body;
-  document.querySelector('#send-email').href = currentRequest.mailto;
-  status.textContent = '';
-  restoreFocus = document.activeElement;
-  document.body.classList.add('dialog-open');
+  preview.textContent = request.body;
+  preview.scrollTop = 0;
+  send.href = byId('letter-address').href = request.mailto;
+  byId('long-note').hidden = !request.isLong;
+  copyStatus.textContent = '';
+  edit = false;
   dialog.showModal();
+  dialog.scrollTop = 0;
 });
-
-document.querySelector('#close-dialog').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', (event) => {
+byId('close-dialog').addEventListener('click', () => dialog.close());
+byId('edit-request').addEventListener('click', () => {
+  edit = true;
+  dialog.close();
+});
+dialog.addEventListener('click', event => {
   if (event.target !== dialog) return;
-  const rect = dialog.getBoundingClientRect();
-  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+  const box = dialog.getBoundingClientRect();
+  if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
 });
 dialog.addEventListener('close', () => {
-  document.body.classList.remove('dialog-open');
-  restoreFocus?.focus();
+  send.href = byId('letter-address').href = 'mailto:' + COMPANY_EMAIL;
+  preview.textContent = '';
+  if (edit) description.focus();
 });
 
-document.querySelector('#copy-request').addEventListener('click', async () => {
-  if (!currentRequest) return;
+async function copyText(node, status, message) {
+  status.textContent = '';
   try {
-    await navigator.clipboard.writeText(currentRequest.body);
-    status.textContent = 'Текст скопирован. Вставьте его в письмо.';
+    await navigator.clipboard.writeText(node.textContent.trim());
+    status.textContent = message;
   } catch {
     const range = document.createRange();
-    range.selectNodeContents(preview);
+    range.selectNodeContents(node);
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
-    preview.focus();
-    status.textContent = 'Текст выделен. Нажмите Ctrl+C или выберите «Копировать».';
+    status.textContent = 'Текст выделен. Выберите «Копировать» или нажмите Ctrl+C.';
   }
-});
+}
+byId('copy-request').addEventListener('click', () => copyText(preview, copyStatus, 'Текст скопирован. Вставьте его в письмо.'));
+copyAddress.addEventListener('click', () => copyText(address, byId('address-status'), 'Адрес скопирован.'));
+copyAddress.hidden = false;
 
-// The form stays disabled until the submit handler is attached.
-document.querySelector('#request-fields').disabled = false;
+if (typeof dialog.showModal === 'function') {
+  syncTip();
+  updateDescription();
+  form.noValidate = true;
+  form.hidden = false;
+  document.querySelector('.fallback').hidden = true;
+}
